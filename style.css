@@ -76,6 +76,7 @@ body {
   -webkit-backdrop-filter: blur(12px);
   flex-direction: column;
   padding: 32px;
+  padding-top: calc(40px + env(safe-area-inset-top));
   overflow-y: auto;
 }
 
