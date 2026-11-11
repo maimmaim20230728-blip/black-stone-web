@@ -13,6 +13,7 @@ const STORAGE_KEYS = {
   sound: 'sound',
   vibration: 'vibration',
   firstLaunch: 'first_launch',
+  flickHintShown: 'flick_hint_shown',
   drawing: 'drawing_mode',
   volume: 'sound_volume',
   purification: 'purification_mode',
@@ -65,6 +66,15 @@ function initAudio() {
   if (!AudioContextClass) return;
   audioCtx = new AudioContextClass();
   preloadSounds();
+}
+
+// iOS Safari では touchstart が音の許可の操作に数えられないことがあるため、
+// 指を離したとき(touchend)・マウスを離したとき(mouseup)にも resume を呼ぶ。
+function unlockAudio() {
+  initAudio();
+  if (audioCtx && audioCtx.state === 'suspended') {
+    try { audioCtx.resume(); } catch (e) { /* 音が出せない環境でも画面は動かす */ }
+  }
 }
 
 function addTone(samples, sampleRate, { startMs, freq, durationMs, amplitude, decay = 8.0, attackMs = 0 }) {
@@ -627,6 +637,7 @@ let phase = 'forming'; // 'forming', 'waiting', 'sliding', 'splashing', 'settlin
 let dropCount = 0;
 const throwTimes = [];
 let showFirstHint = false; // 初回起動セッションのみ true（ヒント表示レイヤーを保持）
+let flickHintMode = false; // true のとき、ヒントの文字は「上へ弾いてもいいよ」（2回目の起動以降に一度だけ）
 let firstThrown = false;   // 初回の1投で true → ヒントをフェードアウト
 
 let screenW = 0;
@@ -2175,6 +2186,7 @@ canvas.addEventListener('mousemove', (e) => {
 });
 
 canvas.addEventListener('mouseup', (e) => {
+  unlockAudio();
   const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
@@ -2203,6 +2215,7 @@ canvas.addEventListener('touchmove', (e) => {
 
 canvas.addEventListener('touchend', (e) => {
   e.preventDefault();
+  unlockAudio();
   handleInteractionEnd();
   if (e.changedTouches.length > 0) {
     const rect = canvas.getBoundingClientRect();
@@ -2240,12 +2253,13 @@ function isRtlLang(code) {
 // 翻訳テーブル（ja=シェルター誘導キーのみ／非ja=ホットラインキーのみ。tr() が en へフォールバック）
 const kStrings = {
   ja: {
-    'app.title': '黒い石',
+    'app.title': '消したい黒い岩',
     'stone.drawHint': '岩になぞって書いて　「なげる」ボタンで投げる',
     'stone.throw': 'なげる',
     'stone.consult': '🌿 福祉の相談ができます → そよぎHP',
     'stone.settings': '設定',
     'stone.firstHint': 'さわってみて',
+    'stone.flickHint': '上へ弾いてもいいよ',
     'settings.language': '言語',
     'settings.sound': '音',
     'settings.vibration': '振動',
@@ -2273,9 +2287,10 @@ const kStrings = {
     'app.title': 'Black Stone',
     'stone.drawHint': 'Trace on the stone to draw, then tap the Throw button',
     'stone.throw': 'Throw',
-    'stone.consult': '🌿 Consultation for support & care -> Soyogi HP',
+    'stone.consult': '🌿 Consultation for support & care -> Soyogi HP (Japanese only)',
     'stone.settings': 'Settings',
     'stone.firstHint': 'Try touching',
+    'stone.flickHint': 'You can also flick it upward',
     'settings.language': 'Language',
     'settings.sound': 'Sound',
     'settings.vibration': 'Vibration',
@@ -2297,6 +2312,7 @@ const kStrings = {
     'shelter.title': "You've been throwing a lot.\nAre you doing okay?",
     'shelter.hotlineIntro': "If you've been going through a very difficult time,\nwhy not try talking to a trusted friend,\nfamily member, or one of these hotlines?",
     'shelter.restNote': "And it's okay to set this down and rest for a while.",
+    'shelter.helplineNote': 'On Find a Helpline, you can choose your own country.',
     'shelter.moreCountries': 'More countries →',
     'shelter.imOkay': "I'm okay for now"
   },
@@ -2304,9 +2320,10 @@ const kStrings = {
     'app.title': 'الحجر الداكن',
     'stone.drawHint': 'ارسم على الحجر ثم اضغط زر «ارمِ» لرميه',
     'stone.throw': 'ارمِ',
-    'stone.consult': '🌿 استشارات الرعاية والدعم ← موقع Soyogi',
+    'stone.consult': '🌿 استشارات الرعاية والدعم ← موقع Soyogi (باليابانية فقط)',
     'stone.settings': 'الإعدادات',
     'stone.firstHint': 'جرّب أن تلمسه',
+    'stone.flickHint': 'يمكنك أيضًا دفعه بسرعة إلى الأعلى',
     'settings.language': 'اللغة',
     'settings.sound': 'الصوت',
     'settings.vibration': 'الاهتزاز',
@@ -2328,6 +2345,7 @@ const kStrings = {
     'shelter.title': "لقد رميتَ الكثير من الأحجار.\nهل أنت بخير؟",
     'shelter.hotlineIntro': "إذا كنت تمر بوقت صعب جدًا،\nلمَ لا تتحدث مع شخص تثق به\nأو مع أحد خطوط المساعدة هذه؟",
     'shelter.restNote': 'ولا بأس أن تترك هذا جانبًا وترتاح قليلًا.',
+    'shelter.helplineNote': 'في Find a Helpline يمكنك اختيار بلدك.',
     'shelter.moreCountries': 'دول أخرى ←',
     'shelter.imOkay': 'أنا بخير الآن'
   },
@@ -2335,9 +2353,10 @@ const kStrings = {
     'app.title': 'কালো পাথর',
     'stone.drawHint': 'পাথরের উপর আঙুলে লিখুন, তারপর "ছুড়ে দিন" বোতাম টিপুন',
     'stone.throw': 'ছুড়ে দিন',
-    'stone.consult': '🌿 যত্ন ও সহায়তার পরামর্শ → Soyogi ওয়েবসাইট',
+    'stone.consult': '🌿 যত্ন ও সহায়তার পরামর্শ → Soyogi ওয়েবসাইট (শুধু জাপানি ভাষায়)',
     'stone.settings': 'সেটিংস',
     'stone.firstHint': 'ছুঁয়ে দেখুন',
+    'stone.flickHint': 'উপরের দিকে ঝটকা দিয়েও ছুড়তে পারেন',
     'settings.language': 'ভাষা',
     'settings.sound': 'শব্দ',
     'settings.vibration': 'কম্পন',
@@ -2359,6 +2378,7 @@ const kStrings = {
     'shelter.title': "আপনি অনেক পাথর ছুড়েছেন।\nআপনি কি ঠিক আছেন?",
     'shelter.hotlineIntro': "যদি খুব কঠিন সময়ের মধ্য দিয়ে যাচ্ছেন,\nতাহলে বিশ্বাসের কাউকে\nবা এই হেল্পলাইনগুলোর কোনোটিতে কথা বলে দেখুন না?",
     'shelter.restNote': 'আর এটা রেখে কিছুক্ষণ বিশ্রাম নিলেও কোনো ক্ষতি নেই।',
+    'shelter.helplineNote': 'Find a Helpline-এ আপনি নিজের দেশ বেছে নিতে পারবেন।',
     'shelter.moreCountries': 'আরও দেশ →',
     'shelter.imOkay': 'এখন আমি ঠিক আছি'
   },
@@ -2366,9 +2386,10 @@ const kStrings = {
     'app.title': 'Schwarzer Stein',
     'stone.drawHint': 'Zeichne auf den Stein und wirf ihn mit der Taste „Werfen“',
     'stone.throw': 'Werfen',
-    'stone.consult': '🌿 Beratung zu Pflege & Unterstützung → Soyogi',
+    'stone.consult': '🌿 Beratung zu Pflege & Unterstützung → Soyogi (nur Japanisch)',
     'stone.settings': 'Einstellungen',
     'stone.firstHint': 'Berühre den Stein',
+    'stone.flickHint': 'Du kannst ihn auch nach oben wischen',
     'settings.language': 'Sprache',
     'settings.sound': 'Ton',
     'settings.vibration': 'Vibration',
@@ -2390,6 +2411,7 @@ const kStrings = {
     'shelter.title': "Du hast sehr viele Steine geworfen.\nGeht es dir gut?",
     'shelter.hotlineIntro': "Wenn du gerade eine sehr schwere Zeit durchmachst,\nsprich doch mit einem vertrauten Menschen\noder einer dieser Hotlines.",
     'shelter.restNote': 'Und es ist okay, jetzt eine Pause zu machen.',
+    'shelter.helplineNote': 'Bei Find a Helpline kannst du dein Land auswählen.',
     'shelter.moreCountries': 'Weitere Länder →',
     'shelter.imOkay': 'Mir geht es gerade okay'
   },
@@ -2397,9 +2419,10 @@ const kStrings = {
     'app.title': 'Piedra Negra',
     'stone.drawHint': 'Dibuja sobre la piedra y lánzala con el botón «Lanzar»',
     'stone.throw': 'Lanzar',
-    'stone.consult': '🌿 Consultas de cuidado y apoyo → Soyogi',
+    'stone.consult': '🌿 Consultas de cuidado y apoyo → Soyogi (solo en japonés)',
     'stone.settings': 'Ajustes',
     'stone.firstHint': 'Prueba a tocarla',
+    'stone.flickHint': 'También puedes lanzarla deslizando hacia arriba',
     'settings.language': 'Idioma',
     'settings.sound': 'Sonido',
     'settings.vibration': 'Vibración',
@@ -2421,6 +2444,7 @@ const kStrings = {
     'shelter.title': "Has lanzado muchas piedras.\n¿Estás bien?",
     'shelter.hotlineIntro': "Si estás pasando por un momento muy difícil,\n¿por qué no hablas con alguien de confianza\no con una de estas líneas de ayuda?",
     'shelter.restNote': 'Y está bien dejar esto a un lado y descansar un rato.',
+    'shelter.helplineNote': 'En Find a Helpline puedes elegir tu país.',
     'shelter.moreCountries': 'Más países →',
     'shelter.imOkay': 'Por ahora estoy bien'
   },
@@ -2428,9 +2452,10 @@ const kStrings = {
     'app.title': 'Pierre Noire',
     'stone.drawHint': "Dessine sur la pierre, puis lance-la avec le bouton « Lancer »",
     'stone.throw': 'Lancer',
-    'stone.consult': '🌿 Conseils en soin et soutien → Soyogi',
+    'stone.consult': '🌿 Conseils en soin et soutien → Soyogi (en japonais)',
     'stone.settings': 'Réglages',
     'stone.firstHint': 'Essaie de la toucher',
+    'stone.flickHint': 'Tu peux aussi la lancer en glissant vers le haut',
     'settings.language': 'Langue',
     'settings.sound': 'Son',
     'settings.vibration': 'Vibration',
@@ -2452,6 +2477,7 @@ const kStrings = {
     'shelter.title': "Tu as lancé beaucoup de pierres.\nÇa va ?",
     'shelter.hotlineIntro': "Si tu traverses une période très difficile,\npourquoi ne pas en parler à une personne de confiance\nou à l'une de ces lignes d'écoute ?",
     'shelter.restNote': "Et c'est normal de poser tout ça et de te reposer un peu.",
+    'shelter.helplineNote': 'Sur Find a Helpline, tu peux choisir ton pays.',
     'shelter.moreCountries': 'Autres pays →',
     'shelter.imOkay': "Ça va pour l'instant"
   },
@@ -2459,9 +2485,10 @@ const kStrings = {
     'app.title': 'काला पत्थर',
     'stone.drawHint': 'पत्थर पर उँगली से लिखिए, फिर "फेंकें" बटन से फेंकिए',
     'stone.throw': 'फेंकें',
-    'stone.consult': '🌿 देखभाल और सहायता की सलाह → Soyogi वेबसाइट',
+    'stone.consult': '🌿 देखभाल और सहायता की सलाह → Soyogi वेबसाइट (केवल जापानी में)',
     'stone.settings': 'सेटिंग्स',
     'stone.firstHint': 'छूकर देखिए',
+    'stone.flickHint': 'ऊपर की ओर झटककर भी फेंक सकते हैं',
     'settings.language': 'भाषा',
     'settings.sound': 'ध्वनि',
     'settings.vibration': 'कंपन',
@@ -2483,6 +2510,7 @@ const kStrings = {
     'shelter.title': "आपने बहुत सारे पत्थर फेंके हैं।\nक्या आप ठीक हैं?",
     'shelter.hotlineIntro': "अगर आप बहुत कठिन समय से गुज़र रहे हैं,\nतो किसी भरोसेमंद व्यक्ति से\nया इनमें से किसी हेल्पलाइन पर बात कर लीजिए।",
     'shelter.restNote': 'और इसे थोड़ी देर छोड़कर आराम करना भी ठीक है।',
+    'shelter.helplineNote': 'Find a Helpline पर आप अपना देश चुन सकते हैं।',
     'shelter.moreCountries': 'और देश →',
     'shelter.imOkay': 'अभी मैं ठीक हूँ'
   },
@@ -2490,9 +2518,10 @@ const kStrings = {
     'app.title': 'Batu Hitam',
     'stone.drawHint': 'Coret-coret di batu, lalu tekan tombol "Lempar"',
     'stone.throw': 'Lempar',
-    'stone.consult': '🌿 Konsultasi perawatan & dukungan → Situs Soyogi',
+    'stone.consult': '🌿 Konsultasi perawatan & dukungan → Situs Soyogi (hanya bahasa Jepang)',
     'stone.settings': 'Pengaturan',
     'stone.firstHint': 'Coba sentuh',
+    'stone.flickHint': 'Kamu juga bisa menjentikkannya ke atas',
     'settings.language': 'Bahasa',
     'settings.sound': 'Suara',
     'settings.vibration': 'Getaran',
@@ -2514,6 +2543,7 @@ const kStrings = {
     'shelter.title': "Kamu sudah melempar banyak batu.\nKamu baik-baik saja?",
     'shelter.hotlineIntro': "Kalau kamu sedang melewati masa yang sangat berat,\ncoba bicara dengan orang yang kamu percaya\natau salah satu hotline berikut ini.",
     'shelter.restNote': 'Dan tidak apa-apa meletakkan ini dulu dan beristirahat sejenak.',
+    'shelter.helplineNote': 'Di Find a Helpline, kamu bisa memilih negaramu.',
     'shelter.moreCountries': 'Negara lain →',
     'shelter.imOkay': 'Untuk saat ini aku baik-baik saja'
   },
@@ -2521,9 +2551,10 @@ const kStrings = {
     'app.title': 'Pietra Nera',
     'stone.drawHint': 'Disegna sulla pietra e lanciala con il pulsante «Lancia»',
     'stone.throw': 'Lancia',
-    'stone.consult': '🌿 Consulenza su cura e sostegno → Soyogi',
+    'stone.consult': '🌿 Consulenza su cura e sostegno → Soyogi (solo in giapponese)',
     'stone.settings': 'Impostazioni',
     'stone.firstHint': 'Prova a toccarla',
+    'stone.flickHint': "Puoi anche lanciarla scorrendo verso l'alto",
     'settings.language': 'Lingua',
     'settings.sound': 'Suono',
     'settings.vibration': 'Vibrazione',
@@ -2545,6 +2576,7 @@ const kStrings = {
     'shelter.title': "Hai lanciato molte pietre.\nStai bene?",
     'shelter.hotlineIntro': "Se stai attraversando un momento molto difficile,\nperché non parlarne con una persona di fiducia\no con una di queste linee di ascolto?",
     'shelter.restNote': "E va bene anche mettere giù tutto e riposarti un po'.",
+    'shelter.helplineNote': 'Su Find a Helpline puoi scegliere il tuo paese.',
     'shelter.moreCountries': 'Altri paesi →',
     'shelter.imOkay': 'Per ora sto bene'
   },
@@ -2552,9 +2584,10 @@ const kStrings = {
     'app.title': '검은 돌',
     'stone.drawHint': '돌에 손가락으로 그리고, 「던지기」 버튼으로 던지세요',
     'stone.throw': '던지기',
-    'stone.consult': '🌿 돌봄과 지원 상담 → Soyogi 홈페이지',
+    'stone.consult': '🌿 돌봄과 지원 상담 → Soyogi 홈페이지 (일본어)',
     'stone.settings': '설정',
     'stone.firstHint': '살짝 만져 보세요',
+    'stone.flickHint': '위로 튕겨도 돼요',
     'settings.language': '언어',
     'settings.sound': '소리',
     'settings.vibration': '진동',
@@ -2576,6 +2609,7 @@ const kStrings = {
     'shelter.title': "돌을 많이 던지고 있네요.\n괜찮으신가요?",
     'shelter.hotlineIntro': "지금 너무 힘든 시간을 보내고 있다면,\n믿을 수 있는 사람이나\n이런 상담 전화에 이야기해 보는 건 어떨까요?",
     'shelter.restNote': '잠시 내려놓고 쉬어도 괜찮아요.',
+    'shelter.helplineNote': 'Find a Helpline에서 내 나라를 고를 수 있어요.',
     'shelter.moreCountries': '다른 나라 →',
     'shelter.imOkay': '지금은 괜찮아요'
   },
@@ -2583,9 +2617,10 @@ const kStrings = {
     'app.title': 'Pedra Negra',
     'stone.drawHint': 'Desenhe na pedra e lance com o botão "Lançar"',
     'stone.throw': 'Lançar',
-    'stone.consult': '🌿 Consultas de cuidado e apoio → Soyogi',
+    'stone.consult': '🌿 Consultas de cuidado e apoio → Soyogi (somente em japonês)',
     'stone.settings': 'Configurações',
     'stone.firstHint': 'Experimente tocar',
+    'stone.flickHint': 'Você também pode lançar deslizando para cima',
     'settings.language': 'Idioma',
     'settings.sound': 'Som',
     'settings.vibration': 'Vibração',
@@ -2607,6 +2642,7 @@ const kStrings = {
     'shelter.title': "Você lançou muitas pedras.\nVocê está bem?",
     'shelter.hotlineIntro': "Se você está passando por um momento muito difícil,\nque tal conversar com alguém de confiança\nou com uma destas linhas de apoio?",
     'shelter.restNote': 'E tudo bem deixar isso de lado e descansar um pouco.',
+    'shelter.helplineNote': 'No Find a Helpline, você pode escolher o seu país.',
     'shelter.moreCountries': 'Mais países →',
     'shelter.imOkay': 'Por enquanto estou bem'
   },
@@ -2614,9 +2650,10 @@ const kStrings = {
     'app.title': 'Чёрный камень',
     'stone.drawHint': 'Нарисуй на камне и брось его кнопкой «Бросить»',
     'stone.throw': 'Бросить',
-    'stone.consult': '🌿 Консультации по уходу и поддержке → Soyogi',
+    'stone.consult': '🌿 Консультации по уходу и поддержке → Soyogi (только на японском)',
     'stone.settings': 'Настройки',
     'stone.firstHint': 'Попробуй прикоснуться',
+    'stone.flickHint': 'Можно и смахнуть вверх',
     'settings.language': 'Язык',
     'settings.sound': 'Звук',
     'settings.vibration': 'Вибрация',
@@ -2638,6 +2675,7 @@ const kStrings = {
     'shelter.title': "Ты бросаешь камни один за другим.\nВсё в порядке?",
     'shelter.hotlineIntro': "Если тебе сейчас очень тяжело,\nпоговори с близким человеком\nили позвони на одну из этих линий помощи.",
     'shelter.restNote': 'И это нормально: отложить всё и немного отдохнуть.',
+    'shelter.helplineNote': 'На Find a Helpline можно выбрать свою страну.',
     'shelter.moreCountries': 'Другие страны →',
     'shelter.imOkay': 'Сейчас всё в порядке'
   },
@@ -2645,9 +2683,10 @@ const kStrings = {
     'app.title': '黑色石头',
     'stone.drawHint': '在石头上写写画画，点「扔出去」按钮扔出去',
     'stone.throw': '扔出去',
-    'stone.consult': '🌿 可以咨询照护与支援 → Soyogi 主页',
+    'stone.consult': '🌿 可以咨询照护与支援 → Soyogi 主页（仅日语）',
     'stone.settings': '设置',
     'stone.firstHint': '碰碰看',
+    'stone.flickHint': '也可以向上一划扔出去',
     'settings.language': '语言',
     'settings.sound': '声音',
     'settings.vibration': '振动',
@@ -2669,6 +2708,7 @@ const kStrings = {
     'shelter.title': "你扔了好多石头。\n还好吗？",
     'shelter.hotlineIntro': "如果你正经历特别难熬的时刻，\n要不要和信任的人聊聊，\n或拨打下面这些热线？",
     'shelter.restNote': '把它放下，休息一会儿也没关系。',
+    'shelter.helplineNote': '在 Find a Helpline 上可以选择你所在的国家。',
     'shelter.moreCountries': '更多国家 →',
     'shelter.imOkay': '我现在还好'
   }
@@ -2728,7 +2768,7 @@ function updateLocalization() {
   document.getElementById('lbl-soyogi-desc').textContent = tr('settings.aboutSub');
   document.getElementById('btn-soyogi-url').textContent = tr('settings.website');
 
-  document.getElementById('first-hint').textContent = tr('stone.firstHint');
+  document.getElementById('first-hint').textContent = tr(flickHintMode ? 'stone.flickHint' : 'stone.firstHint');
   document.getElementById('drawing-hint').textContent = tr('stone.drawHint');
   document.getElementById('support-banner').textContent = tr('stone.consult');
   document.getElementById('throw-btn').textContent = tr('stone.throw');
@@ -2743,7 +2783,8 @@ function updateLocalization() {
     document.getElementById('btn-shelter-no').textContent = tr('shelter.notNow');
   } else {
     document.getElementById('hotline-desc').textContent = tr('shelter.hotlineIntro');
-    document.getElementById('shelter-restnote').textContent = tr('shelter.restNote');
+    // 休みの一言 + 「Find a Helpline は自分の国を選べる」の一言（6か国の外の人にも道を示す）
+    document.getElementById('shelter-restnote').textContent = tr('shelter.restNote') + '\n' + tr('shelter.helplineNote');
     document.getElementById('btn-shelter-yes').textContent = tr('shelter.moreCountries');
     document.getElementById('btn-shelter-no').textContent = tr('shelter.imOkay');
   }
@@ -2785,6 +2826,15 @@ function updateSettingsUI() {
   document.getElementById('btn-purify-0').classList.toggle('active', purificationMode === 0);
   document.getElementById('btn-purify-1').classList.toggle('active', purificationMode === 1);
   document.getElementById('btn-purify-2').classList.toggle('active', purificationMode === 2);
+
+  // 読み上げで「選択中」まで伝わるように、チップの選択状態を aria-pressed に反映
+  [0, 1, 2].forEach((i) => {
+    document.getElementById('btn-vol-' + i).setAttribute('aria-pressed', String(soundVolume === i));
+    document.getElementById('btn-purify-' + i).setAttribute('aria-pressed', String(purificationMode === i));
+  });
+  Object.keys(langChips).forEach((code) => {
+    langChips[code].setAttribute('aria-pressed', String(lang === code));
+  });
 }
 
 // 落書きモードのオーバーレイ（ヒント／なげるボタン）を毎フレーム同期する。
@@ -2806,7 +2856,7 @@ function syncDrawingOverlays() {
 document.getElementById('chk-sound').addEventListener('change', (e) => {
   soundEnabled = e.target.checked;
   saveSetting(STORAGE_KEYS.sound, soundEnabled);
-  initAudio();
+  unlockAudio();
   updateSettingsUI();
 });
 
@@ -2901,23 +2951,6 @@ function showPopupView() {
   }, 2200);
 }
 
-// Rest Buttons Listeners
-document.getElementById('btn-rest-yes').addEventListener('click', () => {
-  document.getElementById('rest-active-content').style.display = 'none';
-  document.getElementById('rest-exit-content').style.display = 'flex';
-  // Simulate exit after 2 seconds by keeping goodbye card visible
-});
-
-document.getElementById('btn-rest-no').addEventListener('click', () => {
-  // Reset animations
-  document.getElementById('rest-txt-1').classList.remove('fade-in-up');
-  document.getElementById('rest-txt-2').classList.remove('fade-in-up');
-  document.getElementById('rest-buttons').classList.remove('fade-in-up');
-  
-  document.getElementById('rest-overlay').classList.remove('active');
-  startForming();
-});
-
 // Shelter Buttons Listeners
 document.getElementById('btn-shelter-yes').addEventListener('click', () => {
   const url = lang === 'ja' ? 'https://soudansoyogi.com/iriguchi-q8x3n7f2.html' : 'https://findahelpline.com';
@@ -2944,6 +2977,14 @@ startForming();
 if (isFirstLaunch) {
   showFirstHint = true;
   const hintEl = document.getElementById('first-hint');
+  hintEl.style.opacity = '1';
+} else if (lsGet(STORAGE_KEYS.flickHintShown) !== 'true' && !drawingMode) {
+  // 2回目の起動以降に一度だけ「上へ弾いてもいいよ」を、初回ヒントと同じ位置・薄さで1行だけ出す
+  lsSet(STORAGE_KEYS.flickHintShown, 'true');
+  flickHintMode = true;
+  showFirstHint = true; // 最初の1投でフェードアウトする仕組みを共用
+  const hintEl = document.getElementById('first-hint');
+  hintEl.textContent = tr('stone.flickHint');
   hintEl.style.opacity = '1';
 }
 

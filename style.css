@@ -403,6 +403,7 @@ input:checked + .slider:before {
 
 /* Rest note under the hotline block (non-Japanese only) */
 .hotline-rest {
+  white-space: pre-line; /* 休みの一言と Find a Helpline の一言を2行に分ける */
   width: 100%;
   color: #bdbdbd;
   font-size: 13px;
