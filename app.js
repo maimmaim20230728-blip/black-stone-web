@@ -19,16 +19,23 @@ const STORAGE_KEYS = {
   lang: 'lang'
 };
 
-let soundEnabled = localStorage.getItem(STORAGE_KEYS.sound) === 'true';
-let vibrationEnabled = localStorage.getItem(STORAGE_KEYS.vibration) !== 'false';
-let isFirstLaunch = localStorage.getItem(STORAGE_KEYS.firstLaunch) !== 'false';
-let drawingMode = localStorage.getItem(STORAGE_KEYS.drawing) === 'true';
-let soundVolume = parseInt(localStorage.getItem(STORAGE_KEYS.volume) || '1'); // 0=low, 1=med, 2=high
-let purificationMode = parseInt(localStorage.getItem(STORAGE_KEYS.purification) || '1'); // 0=burst, 1=purify, 2=big burst
-let lang = localStorage.getItem(STORAGE_KEYS.lang) || 'ja';
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsInt(k, def) {
+  const n = parseInt(lsGet(k) || String(def), 10);
+  return (isNaN(n) || n < 0 || n > 2) ? def : n;
+}
+
+let soundEnabled = lsGet(STORAGE_KEYS.sound) === 'true';
+let vibrationEnabled = lsGet(STORAGE_KEYS.vibration) !== 'false';
+let isFirstLaunch = lsGet(STORAGE_KEYS.firstLaunch) !== 'false';
+let drawingMode = lsGet(STORAGE_KEYS.drawing) === 'true';
+let soundVolume = lsInt(STORAGE_KEYS.volume, 1); // 0=low, 1=med, 2=high
+let purificationMode = lsInt(STORAGE_KEYS.purification, 1); // 0=burst, 1=purify, 2=big burst
+let lang = lsGet(STORAGE_KEYS.lang) || 'ja';
 
 function saveSetting(key, val) {
-  localStorage.setItem(key, val);
+  lsSet(key, val);
 }
 
 // --- Procedural Sound Synthesis (Web Audio API) ---
@@ -2258,7 +2265,7 @@ const kStrings = {
     'settings.volumeMed': 'ふつう',
     'settings.volumeHigh': 'おおきく',
     'shelter.title': 'そんなに連続で投げてお疲れになりませんか？',
-    'shelter.shelterBody': 'もしもあなたが辛くて辛くてどうしようもないという状況であれば、とても静かなメタバース空間デジタルシェルターそよぎにいらしてみませんか？',
+    'shelter.shelterBody': "もしもあなたが辛くて辛くて\nどうしようもないという状況であれば、\nとても静かなメタバース空間\nデジタルシェルターそよぎに\nいらしてみませんか？",
     'shelter.gotoShelter': '🔥 シェルターに行ってみる',
     'shelter.notNow': '今はいかない'
   },
@@ -2287,8 +2294,8 @@ const kStrings = {
     'settings.volumeLow': 'Low',
     'settings.volumeMed': 'Med',
     'settings.volumeHigh': 'High',
-    'shelter.title': "You've been throwing a lot. Are you doing okay?",
-    'shelter.hotlineIntro': "If you've been going through a very difficult time, why not try talking to a trusted friend, family member, or one of these hotlines?",
+    'shelter.title': "You've been throwing a lot.\nAre you doing okay?",
+    'shelter.hotlineIntro': "If you've been going through a very difficult time,\nwhy not try talking to a trusted friend,\nfamily member, or one of these hotlines?",
     'shelter.restNote': "And it's okay to set this down and rest for a while.",
     'shelter.moreCountries': 'More countries →',
     'shelter.imOkay': "I'm okay for now"
@@ -2318,8 +2325,8 @@ const kStrings = {
     'settings.volumeLow': 'منخفض',
     'settings.volumeMed': 'متوسط',
     'settings.volumeHigh': 'مرتفع',
-    'shelter.title': 'لقد رميتَ الكثير من الأحجار. هل أنت بخير؟',
-    'shelter.hotlineIntro': 'إذا كنت تمر بوقت صعب جدًا، لمَ لا تتحدث مع شخص تثق به أو مع أحد خطوط المساعدة هذه؟',
+    'shelter.title': "لقد رميتَ الكثير من الأحجار.\nهل أنت بخير؟",
+    'shelter.hotlineIntro': "إذا كنت تمر بوقت صعب جدًا،\nلمَ لا تتحدث مع شخص تثق به\nأو مع أحد خطوط المساعدة هذه؟",
     'shelter.restNote': 'ولا بأس أن تترك هذا جانبًا وترتاح قليلًا.',
     'shelter.moreCountries': 'دول أخرى ←',
     'shelter.imOkay': 'أنا بخير الآن'
@@ -2349,8 +2356,8 @@ const kStrings = {
     'settings.volumeLow': 'কম',
     'settings.volumeMed': 'মাঝারি',
     'settings.volumeHigh': 'বেশি',
-    'shelter.title': 'আপনি অনেক পাথর ছুড়েছেন। আপনি কি ঠিক আছেন?',
-    'shelter.hotlineIntro': 'যদি খুব কঠিন সময়ের মধ্য দিয়ে যাচ্ছেন, তাহলে বিশ্বাসের কাউকে বা এই হেল্পলাইনগুলোর কোনোটিতে কথা বলে দেখুন না?',
+    'shelter.title': "আপনি অনেক পাথর ছুড়েছেন।\nআপনি কি ঠিক আছেন?",
+    'shelter.hotlineIntro': "যদি খুব কঠিন সময়ের মধ্য দিয়ে যাচ্ছেন,\nতাহলে বিশ্বাসের কাউকে\nবা এই হেল্পলাইনগুলোর কোনোটিতে কথা বলে দেখুন না?",
     'shelter.restNote': 'আর এটা রেখে কিছুক্ষণ বিশ্রাম নিলেও কোনো ক্ষতি নেই।',
     'shelter.moreCountries': 'আরও দেশ →',
     'shelter.imOkay': 'এখন আমি ঠিক আছি'
@@ -2380,8 +2387,8 @@ const kStrings = {
     'settings.volumeLow': 'Leise',
     'settings.volumeMed': 'Mittel',
     'settings.volumeHigh': 'Laut',
-    'shelter.title': 'Du hast sehr viele Steine geworfen. Geht es dir gut?',
-    'shelter.hotlineIntro': 'Wenn du gerade eine sehr schwere Zeit durchmachst, sprich doch mit einem vertrauten Menschen oder einer dieser Hotlines.',
+    'shelter.title': "Du hast sehr viele Steine geworfen.\nGeht es dir gut?",
+    'shelter.hotlineIntro': "Wenn du gerade eine sehr schwere Zeit durchmachst,\nsprich doch mit einem vertrauten Menschen\noder einer dieser Hotlines.",
     'shelter.restNote': 'Und es ist okay, jetzt eine Pause zu machen.',
     'shelter.moreCountries': 'Weitere Länder →',
     'shelter.imOkay': 'Mir geht es gerade okay'
@@ -2411,8 +2418,8 @@ const kStrings = {
     'settings.volumeLow': 'Bajo',
     'settings.volumeMed': 'Medio',
     'settings.volumeHigh': 'Alto',
-    'shelter.title': 'Has lanzado muchas piedras. ¿Estás bien?',
-    'shelter.hotlineIntro': 'Si estás pasando por un momento muy difícil, ¿por qué no hablas con alguien de confianza o con una de estas líneas de ayuda?',
+    'shelter.title': "Has lanzado muchas piedras.\n¿Estás bien?",
+    'shelter.hotlineIntro': "Si estás pasando por un momento muy difícil,\n¿por qué no hablas con alguien de confianza\no con una de estas líneas de ayuda?",
     'shelter.restNote': 'Y está bien dejar esto a un lado y descansar un rato.',
     'shelter.moreCountries': 'Más países →',
     'shelter.imOkay': 'Por ahora estoy bien'
@@ -2442,8 +2449,8 @@ const kStrings = {
     'settings.volumeLow': 'Faible',
     'settings.volumeMed': 'Moyen',
     'settings.volumeHigh': 'Fort',
-    'shelter.title': 'Tu as lancé beaucoup de pierres. Ça va ?',
-    'shelter.hotlineIntro': "Si tu traverses une période très difficile, pourquoi ne pas en parler à une personne de confiance ou à l'une de ces lignes d'écoute ?",
+    'shelter.title': "Tu as lancé beaucoup de pierres.\nÇa va ?",
+    'shelter.hotlineIntro': "Si tu traverses une période très difficile,\npourquoi ne pas en parler à une personne de confiance\nou à l'une de ces lignes d'écoute ?",
     'shelter.restNote': "Et c'est normal de poser tout ça et de te reposer un peu.",
     'shelter.moreCountries': 'Autres pays →',
     'shelter.imOkay': "Ça va pour l'instant"
@@ -2473,8 +2480,8 @@ const kStrings = {
     'settings.volumeLow': 'धीमी',
     'settings.volumeMed': 'मध्यम',
     'settings.volumeHigh': 'तेज़',
-    'shelter.title': 'आपने बहुत सारे पत्थर फेंके हैं। क्या आप ठीक हैं?',
-    'shelter.hotlineIntro': 'अगर आप बहुत कठिन समय से गुज़र रहे हैं, तो किसी भरोसेमंद व्यक्ति से या इनमें से किसी हेल्पलाइन पर बात कर लीजिए।',
+    'shelter.title': "आपने बहुत सारे पत्थर फेंके हैं।\nक्या आप ठीक हैं?",
+    'shelter.hotlineIntro': "अगर आप बहुत कठिन समय से गुज़र रहे हैं,\nतो किसी भरोसेमंद व्यक्ति से\nया इनमें से किसी हेल्पलाइन पर बात कर लीजिए।",
     'shelter.restNote': 'और इसे थोड़ी देर छोड़कर आराम करना भी ठीक है।',
     'shelter.moreCountries': 'और देश →',
     'shelter.imOkay': 'अभी मैं ठीक हूँ'
@@ -2504,8 +2511,8 @@ const kStrings = {
     'settings.volumeLow': 'Pelan',
     'settings.volumeMed': 'Sedang',
     'settings.volumeHigh': 'Keras',
-    'shelter.title': 'Kamu sudah melempar banyak batu. Kamu baik-baik saja?',
-    'shelter.hotlineIntro': 'Kalau kamu sedang melewati masa yang sangat berat, coba bicara dengan orang yang kamu percaya atau salah satu hotline berikut ini.',
+    'shelter.title': "Kamu sudah melempar banyak batu.\nKamu baik-baik saja?",
+    'shelter.hotlineIntro': "Kalau kamu sedang melewati masa yang sangat berat,\ncoba bicara dengan orang yang kamu percaya\natau salah satu hotline berikut ini.",
     'shelter.restNote': 'Dan tidak apa-apa meletakkan ini dulu dan beristirahat sejenak.',
     'shelter.moreCountries': 'Negara lain →',
     'shelter.imOkay': 'Untuk saat ini aku baik-baik saja'
@@ -2535,8 +2542,8 @@ const kStrings = {
     'settings.volumeLow': 'Basso',
     'settings.volumeMed': 'Medio',
     'settings.volumeHigh': 'Alto',
-    'shelter.title': 'Hai lanciato molte pietre. Stai bene?',
-    'shelter.hotlineIntro': 'Se stai attraversando un momento molto difficile, perché non parlarne con una persona di fiducia o con una di queste linee di ascolto?',
+    'shelter.title': "Hai lanciato molte pietre.\nStai bene?",
+    'shelter.hotlineIntro': "Se stai attraversando un momento molto difficile,\nperché non parlarne con una persona di fiducia\no con una di queste linee di ascolto?",
     'shelter.restNote': "E va bene anche mettere giù tutto e riposarti un po'.",
     'shelter.moreCountries': 'Altri paesi →',
     'shelter.imOkay': 'Per ora sto bene'
@@ -2566,8 +2573,8 @@ const kStrings = {
     'settings.volumeLow': '작게',
     'settings.volumeMed': '보통',
     'settings.volumeHigh': '크게',
-    'shelter.title': '돌을 많이 던지고 있네요. 괜찮으신가요?',
-    'shelter.hotlineIntro': '지금 너무 힘든 시간을 보내고 있다면, 믿을 수 있는 사람이나 이런 상담 전화에 이야기해 보는 건 어떨까요?',
+    'shelter.title': "돌을 많이 던지고 있네요.\n괜찮으신가요?",
+    'shelter.hotlineIntro': "지금 너무 힘든 시간을 보내고 있다면,\n믿을 수 있는 사람이나\n이런 상담 전화에 이야기해 보는 건 어떨까요?",
     'shelter.restNote': '잠시 내려놓고 쉬어도 괜찮아요.',
     'shelter.moreCountries': '다른 나라 →',
     'shelter.imOkay': '지금은 괜찮아요'
@@ -2597,8 +2604,8 @@ const kStrings = {
     'settings.volumeLow': 'Baixo',
     'settings.volumeMed': 'Médio',
     'settings.volumeHigh': 'Alto',
-    'shelter.title': 'Você lançou muitas pedras. Você está bem?',
-    'shelter.hotlineIntro': 'Se você está passando por um momento muito difícil, que tal conversar com alguém de confiança ou com uma destas linhas de apoio?',
+    'shelter.title': "Você lançou muitas pedras.\nVocê está bem?",
+    'shelter.hotlineIntro': "Se você está passando por um momento muito difícil,\nque tal conversar com alguém de confiança\nou com uma destas linhas de apoio?",
     'shelter.restNote': 'E tudo bem deixar isso de lado e descansar um pouco.',
     'shelter.moreCountries': 'Mais países →',
     'shelter.imOkay': 'Por enquanto estou bem'
@@ -2628,8 +2635,8 @@ const kStrings = {
     'settings.volumeLow': 'Тихо',
     'settings.volumeMed': 'Средне',
     'settings.volumeHigh': 'Громко',
-    'shelter.title': 'Ты бросаешь камни один за другим. Всё в порядке?',
-    'shelter.hotlineIntro': 'Если тебе сейчас очень тяжело, поговори с близким человеком или позвони на одну из этих линий помощи.',
+    'shelter.title': "Ты бросаешь камни один за другим.\nВсё в порядке?",
+    'shelter.hotlineIntro': "Если тебе сейчас очень тяжело,\nпоговори с близким человеком\nили позвони на одну из этих линий помощи.",
     'shelter.restNote': 'И это нормально: отложить всё и немного отдохнуть.',
     'shelter.moreCountries': 'Другие страны →',
     'shelter.imOkay': 'Сейчас всё в порядке'
@@ -2659,8 +2666,8 @@ const kStrings = {
     'settings.volumeLow': '小声',
     'settings.volumeMed': '适中',
     'settings.volumeHigh': '大声',
-    'shelter.title': '你扔了好多石头。还好吗？',
-    'shelter.hotlineIntro': '如果你正经历特别难熬的时刻，要不要和信任的人聊聊，或拨打下面这些热线？',
+    'shelter.title': "你扔了好多石头。\n还好吗？",
+    'shelter.hotlineIntro': "如果你正经历特别难熬的时刻，\n要不要和信任的人聊聊，\n或拨打下面这些热线？",
     'shelter.restNote': '把它放下，休息一会儿也没关系。',
     'shelter.moreCountries': '更多国家 →',
     'shelter.imOkay': '我现在还好'
