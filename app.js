@@ -2771,6 +2771,7 @@ function updateLocalization() {
   document.getElementById('first-hint').textContent = tr(flickHintMode ? 'stone.flickHint' : 'stone.firstHint');
   document.getElementById('drawing-hint').textContent = tr('stone.drawHint');
   document.getElementById('support-banner').textContent = tr('stone.consult');
+  updateBannerLift(); // リンクが2行になったら歯車・なげるを上へ
   document.getElementById('throw-btn').textContent = tr('stone.throw');
   // 歯車の読み上げ名（言語に合わせる）
   document.getElementById('settings-trigger').setAttribute('aria-label', tr('stone.settings'));
@@ -2906,6 +2907,35 @@ document.getElementById('support-banner').addEventListener('keydown', (e) => {
     window.open('https://soudansoyogi.com/', '_blank', 'noopener');
   }
 });
+
+// 下のそよぎHPリンクが2行に折り返したり、文字が大きくなったりした分だけ、
+// 歯車・なげるボタン・落書きのヒントを上へずらす（CSS の --banner-lift。1行・文字1.0倍のときは 0）。
+// 文字の上端は下から 8+16+h（h=リンクの文字の高さ）、歯車の絵となげるボタンの下端は下から 48+lift。
+//   (1) h - h1: 1行のときの高さ h1 を超えた分（2行目）。1行のときと同じ間が空く。
+//   (2) h - 20: 文字が大きくなっても、文字と歯車・なげるの間に少なくとも 4px 空ける（48 - 24 - 20 = 4）。
+function updateBannerLift() {
+  try {
+    const b = document.getElementById('support-banner');
+    const box = document.getElementById('app-container');
+    if (!b || !box || !b.style || !box.style || !box.style.setProperty) return;
+    const pad = 32; // 上下の padding 16px ずつ
+    const h = b.getBoundingClientRect().height - pad;
+    const prev = b.style.whiteSpace;
+    b.style.whiteSpace = 'nowrap'; // 1行にしたときの高さを測る
+    const h1 = b.getBoundingClientRect().height - pad;
+    b.style.whiteSpace = prev;
+    if (!(h > 0) || !(h1 > 0)) return;
+    const lift = Math.max(0, h - h1, h - 20);
+    box.style.setProperty('--banner-lift', (Math.ceil(lift * 10) / 10) + 'px');
+  } catch (e) { /* 測れない環境では今までの位置のまま */ }
+}
+window.addEventListener('resize', updateBannerLift);
+try {
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateBannerLift).catch(() => {});
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => updateBannerLift()).observe(document.getElementById('support-banner'));
+  }
+} catch (e) { /* 古いブラウザでは resize と言語の切り替えのときだけ */ }
 
 // --- Popup Manager ---
 let shelterReadyTimer = null;

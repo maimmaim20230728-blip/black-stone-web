@@ -240,10 +240,11 @@ input:checked + .slider:before {
 }
 
 /* Floating settings button on screen */
-/* 押せる広さは 56px 四方（48px 以上）。歯車の見た目の位置は今までのまま */
+/* 押せる広さは 56px 四方（48px 以上）。歯車の見た目の位置は今までのまま
+   （下のリンクが2行になったときなどは --banner-lift の分だけ上へ。app.js の updateBannerLift） */
 #settings-trigger {
   position: absolute;
-  bottom: 38px;
+  bottom: calc(38px + var(--banner-lift, 0px));
   right: 10px;
   width: 56px;
   height: 56px;
@@ -289,7 +290,7 @@ input:checked + .slider:before {
 /* Drawing mode guide text */
 #drawing-hint {
   position: absolute;
-  bottom: 100px;
+  bottom: calc(100px + var(--banner-lift, 0px));
   left: 0;
   width: 100%;
   text-align: center;
@@ -300,10 +301,10 @@ input:checked + .slider:before {
 }
 
 /* Drawing mode "throw" button（半透明・控えめ・タップ領域48px以上）
-   位置は落書きの邪魔にならない下部寄り（そよぎリンクとは重ねない） */
+   位置は落書きの邪魔にならない下部寄り（そよぎリンクの文字とは重ねない。2行のときは --banner-lift の分だけ上へ） */
 .throw-btn {
   position: absolute;
-  bottom: 48px;
+  bottom: calc(48px + var(--banner-lift, 0px));
   left: 50%;
   transform: translateX(-50%);
   min-width: 96px;
