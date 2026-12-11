@@ -1,5 +1,5 @@
 ﻿// 消したい黒い岩 - Service Worker
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13';
 const CACHE_NAME = `black-stone-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
