@@ -2287,7 +2287,7 @@ const kStrings = {
     'app.title': 'Black Stone',
     'stone.drawHint': 'Trace on the stone to draw, then tap the Throw button',
     'stone.throw': 'Throw',
-    'stone.consult': '🌿 Consultation for support & care -> Soyogi HP (Japanese only)',
+    'stone.consult': '🌿 Consultation for support & care -> Soyogi HP',
     'stone.settings': 'Settings',
     'stone.firstHint': 'Try touching',
     'stone.flickHint': 'You can also flick it upward',
@@ -2300,7 +2300,7 @@ const kStrings = {
     'settings.effectDesc': 'Choose the effect after the stone sinks',
     'settings.aboutTitle': '🌿 About Soyogi',
     'settings.aboutSub': 'Soyogi — Care & Support',
-    'settings.website': '🌐 Soyogi Website (Japanese Only)',
+    'settings.website': '🌐 Soyogi Website',
     'settings.effect': 'Effect',
     'settings.effectPurify': 'Purify',
     'settings.effectBurst': 'Burst',
@@ -2320,7 +2320,7 @@ const kStrings = {
     'app.title': 'الحجر الداكن',
     'stone.drawHint': 'ارسم على الحجر ثم اضغط زر «ارمِ» لرميه',
     'stone.throw': 'ارمِ',
-    'stone.consult': '🌿 استشارات الرعاية والدعم ← موقع Soyogi (باليابانية فقط)',
+    'stone.consult': '🌿 استشارات الرعاية والدعم ← موقع Soyogi',
     'stone.settings': 'الإعدادات',
     'stone.firstHint': 'جرّب أن تلمسه',
     'stone.flickHint': 'يمكنك أيضًا دفعه بسرعة إلى الأعلى',
@@ -2333,7 +2333,7 @@ const kStrings = {
     'settings.effectDesc': 'اختر التأثير بعد غرق الحجر',
     'settings.aboutTitle': '🌿 عن Soyogi',
     'settings.aboutSub': 'Soyogi للاستشارات في الرعاية والدعم',
-    'settings.website': '🌐 موقع Soyogi (باليابانية فقط)',
+    'settings.website': '🌐 موقع Soyogi',
     'settings.effect': 'التأثير',
     'settings.effectPurify': 'تطهير',
     'settings.effectBurst': 'انفجار',
@@ -2353,7 +2353,7 @@ const kStrings = {
     'app.title': 'কালো পাথর',
     'stone.drawHint': 'পাথরের উপর আঙুলে লিখুন, তারপর "ছুড়ে দিন" বোতাম টিপুন',
     'stone.throw': 'ছুড়ে দিন',
-    'stone.consult': '🌿 যত্ন ও সহায়তার পরামর্শ → Soyogi ওয়েবসাইট (শুধু জাপানি ভাষায়)',
+    'stone.consult': '🌿 যত্ন ও সহায়তার পরামর্শ → Soyogi ওয়েবসাইট',
     'stone.settings': 'সেটিংস',
     'stone.firstHint': 'ছুঁয়ে দেখুন',
     'stone.flickHint': 'উপরের দিকে ঝটকা দিয়েও ছুড়তে পারেন',
@@ -2366,7 +2366,7 @@ const kStrings = {
     'settings.effectDesc': 'পাথর ডুবে যাওয়ার পরের এফেক্ট বেছে নিন',
     'settings.aboutTitle': '🌿 Soyogi সম্পর্কে',
     'settings.aboutSub': 'যত্ন ও সহায়তা পরামর্শ কেন্দ্র Soyogi',
-    'settings.website': '🌐 Soyogi ওয়েবসাইট (শুধু জাপানি ভাষায়)',
+    'settings.website': '🌐 Soyogi ওয়েবসাইট',
     'settings.effect': 'এফেক্ট',
     'settings.effectPurify': 'শুদ্ধি',
     'settings.effectBurst': 'বিস্ফোরণ',
@@ -2386,7 +2386,7 @@ const kStrings = {
     'app.title': 'Schwarzer Stein',
     'stone.drawHint': 'Zeichne auf den Stein und wirf ihn mit der Taste „Werfen“',
     'stone.throw': 'Werfen',
-    'stone.consult': '🌿 Beratung zu Pflege & Unterstützung → Soyogi (nur Japanisch)',
+    'stone.consult': '🌿 Beratung zu Pflege & Unterstützung → Soyogi',
     'stone.settings': 'Einstellungen',
     'stone.firstHint': 'Berühre den Stein',
     'stone.flickHint': 'Du kannst ihn auch nach oben wischen',
@@ -2399,7 +2399,7 @@ const kStrings = {
     'settings.effectDesc': 'Wähle den Effekt, nachdem der Stein versinkt',
     'settings.aboutTitle': '🌿 Über Soyogi',
     'settings.aboutSub': 'Soyogi – Beratung für Pflege und Unterstützung',
-    'settings.website': '🌐 Soyogi-Website (nur Japanisch)',
+    'settings.website': '🌐 Soyogi-Website',
     'settings.effect': 'Effekt',
     'settings.effectPurify': 'Reinigung',
     'settings.effectBurst': 'Explosion',
@@ -2419,7 +2419,7 @@ const kStrings = {
     'app.title': 'Piedra Negra',
     'stone.drawHint': 'Dibuja sobre la piedra y lánzala con el botón «Lanzar»',
     'stone.throw': 'Lanzar',
-    'stone.consult': '🌿 Consultas de cuidado y apoyo → Soyogi (solo en japonés)',
+    'stone.consult': '🌿 Consultas de cuidado y apoyo → Soyogi',
     'stone.settings': 'Ajustes',
     'stone.firstHint': 'Prueba a tocarla',
     'stone.flickHint': 'También puedes lanzarla deslizando hacia arriba',
@@ -2432,7 +2432,7 @@ const kStrings = {
     'settings.effectDesc': 'Elige el efecto tras hundirse la piedra',
     'settings.aboutTitle': '🌿 Sobre Soyogi',
     'settings.aboutSub': 'Soyogi: consultas de cuidado y apoyo',
-    'settings.website': '🌐 Sitio web de Soyogi (solo en japonés)',
+    'settings.website': '🌐 Sitio web de Soyogi',
     'settings.effect': 'Efecto',
     'settings.effectPurify': 'Purificación',
     'settings.effectBurst': 'Explosión',
@@ -2452,7 +2452,7 @@ const kStrings = {
     'app.title': 'Pierre Noire',
     'stone.drawHint': "Dessine sur la pierre, puis lance-la avec le bouton « Lancer »",
     'stone.throw': 'Lancer',
-    'stone.consult': '🌿 Conseils en soin et soutien → Soyogi (en japonais)',
+    'stone.consult': '🌿 Conseils en soin et soutien → Soyogi',
     'stone.settings': 'Réglages',
     'stone.firstHint': 'Essaie de la toucher',
     'stone.flickHint': 'Tu peux aussi la lancer en glissant vers le haut',
@@ -2465,7 +2465,7 @@ const kStrings = {
     'settings.effectDesc': "Choisis l'effet après que la pierre a coulé",
     'settings.aboutTitle': '🌿 À propos de Soyogi',
     'settings.aboutSub': 'Soyogi – Conseils en soin et soutien',
-    'settings.website': '🌐 Site web de Soyogi (en japonais)',
+    'settings.website': '🌐 Site web de Soyogi',
     'settings.effect': 'Effet',
     'settings.effectPurify': 'Purification',
     'settings.effectBurst': 'Explosion',
@@ -2485,7 +2485,7 @@ const kStrings = {
     'app.title': 'काला पत्थर',
     'stone.drawHint': 'पत्थर पर उँगली से लिखिए, फिर "फेंकें" बटन से फेंकिए',
     'stone.throw': 'फेंकें',
-    'stone.consult': '🌿 देखभाल और सहायता की सलाह → Soyogi वेबसाइट (केवल जापानी में)',
+    'stone.consult': '🌿 देखभाल और सहायता की सलाह → Soyogi वेबसाइट',
     'stone.settings': 'सेटिंग्स',
     'stone.firstHint': 'छूकर देखिए',
     'stone.flickHint': 'ऊपर की ओर झटककर भी फेंक सकते हैं',
@@ -2498,7 +2498,7 @@ const kStrings = {
     'settings.effectDesc': 'पत्थर डूबने के बाद का प्रभाव चुनिए',
     'settings.aboutTitle': '🌿 Soyogi के बारे में',
     'settings.aboutSub': 'देखभाल और सहायता परामर्श केंद्र Soyogi',
-    'settings.website': '🌐 Soyogi वेबसाइट (केवल जापानी में)',
+    'settings.website': '🌐 Soyogi वेबसाइट',
     'settings.effect': 'प्रभाव',
     'settings.effectPurify': 'शुद्धि',
     'settings.effectBurst': 'विस्फोट',
@@ -2518,7 +2518,7 @@ const kStrings = {
     'app.title': 'Batu Hitam',
     'stone.drawHint': 'Coret-coret di batu, lalu tekan tombol "Lempar"',
     'stone.throw': 'Lempar',
-    'stone.consult': '🌿 Konsultasi perawatan & dukungan → Situs Soyogi (hanya bahasa Jepang)',
+    'stone.consult': '🌿 Konsultasi perawatan & dukungan → Situs Soyogi',
     'stone.settings': 'Pengaturan',
     'stone.firstHint': 'Coba sentuh',
     'stone.flickHint': 'Kamu juga bisa menjentikkannya ke atas',
@@ -2531,7 +2531,7 @@ const kStrings = {
     'settings.effectDesc': 'Pilih efek setelah batu tenggelam',
     'settings.aboutTitle': '🌿 Tentang Soyogi',
     'settings.aboutSub': 'Soyogi – Konsultasi perawatan dan dukungan',
-    'settings.website': '🌐 Situs Soyogi (hanya bahasa Jepang)',
+    'settings.website': '🌐 Situs Soyogi',
     'settings.effect': 'Efek',
     'settings.effectPurify': 'Pemurnian',
     'settings.effectBurst': 'Ledakan',
@@ -2551,7 +2551,7 @@ const kStrings = {
     'app.title': 'Pietra Nera',
     'stone.drawHint': 'Disegna sulla pietra e lanciala con il pulsante «Lancia»',
     'stone.throw': 'Lancia',
-    'stone.consult': '🌿 Consulenza su cura e sostegno → Soyogi (solo in giapponese)',
+    'stone.consult': '🌿 Consulenza su cura e sostegno → Soyogi',
     'stone.settings': 'Impostazioni',
     'stone.firstHint': 'Prova a toccarla',
     'stone.flickHint': "Puoi anche lanciarla scorrendo verso l'alto",
@@ -2564,7 +2564,7 @@ const kStrings = {
     'settings.effectDesc': "Scegli l'effetto dopo che la pietra affonda",
     'settings.aboutTitle': '🌿 Su Soyogi',
     'settings.aboutSub': 'Soyogi – Consulenza su cura e sostegno',
-    'settings.website': '🌐 Sito web di Soyogi (solo in giapponese)',
+    'settings.website': '🌐 Sito web di Soyogi',
     'settings.effect': 'Effetto',
     'settings.effectPurify': 'Purificazione',
     'settings.effectBurst': 'Esplosione',
@@ -2584,7 +2584,7 @@ const kStrings = {
     'app.title': '검은 돌',
     'stone.drawHint': '돌에 손가락으로 그리고, 「던지기」 버튼으로 던지세요',
     'stone.throw': '던지기',
-    'stone.consult': '🌿 돌봄과 지원 상담 → Soyogi 홈페이지 (일본어)',
+    'stone.consult': '🌿 돌봄과 지원 상담 → Soyogi 홈페이지',
     'stone.settings': '설정',
     'stone.firstHint': '살짝 만져 보세요',
     'stone.flickHint': '위로 튕겨도 돼요',
@@ -2597,7 +2597,7 @@ const kStrings = {
     'settings.effectDesc': '돌이 가라앉은 뒤의 정화 연출을 고를 수 있어요',
     'settings.aboutTitle': '🌿 Soyogi 소개',
     'settings.aboutSub': '돌봄과 지원 상담소 Soyogi',
-    'settings.website': '🌐 Soyogi 홈페이지 (일본어)',
+    'settings.website': '🌐 Soyogi 홈페이지',
     'settings.effect': '정화 연출',
     'settings.effectPurify': '정화',
     'settings.effectBurst': '폭발',
@@ -2617,7 +2617,7 @@ const kStrings = {
     'app.title': 'Pedra Negra',
     'stone.drawHint': 'Desenhe na pedra e lance com o botão "Lançar"',
     'stone.throw': 'Lançar',
-    'stone.consult': '🌿 Consultas de cuidado e apoio → Soyogi (somente em japonês)',
+    'stone.consult': '🌿 Consultas de cuidado e apoio → Soyogi',
     'stone.settings': 'Configurações',
     'stone.firstHint': 'Experimente tocar',
     'stone.flickHint': 'Você também pode lançar deslizando para cima',
@@ -2630,7 +2630,7 @@ const kStrings = {
     'settings.effectDesc': 'Escolha o efeito depois que a pedra afundar',
     'settings.aboutTitle': '🌿 Sobre a Soyogi',
     'settings.aboutSub': 'Soyogi – Consultas de cuidado e apoio',
-    'settings.website': '🌐 Site da Soyogi (somente em japonês)',
+    'settings.website': '🌐 Site da Soyogi',
     'settings.effect': 'Efeito',
     'settings.effectPurify': 'Purificação',
     'settings.effectBurst': 'Explosão',
@@ -2650,7 +2650,7 @@ const kStrings = {
     'app.title': 'Чёрный камень',
     'stone.drawHint': 'Нарисуй на камне и брось его кнопкой «Бросить»',
     'stone.throw': 'Бросить',
-    'stone.consult': '🌿 Консультации по уходу и поддержке → Soyogi (только на японском)',
+    'stone.consult': '🌿 Консультации по уходу и поддержке → Soyogi',
     'stone.settings': 'Настройки',
     'stone.firstHint': 'Попробуй прикоснуться',
     'stone.flickHint': 'Можно и смахнуть вверх',
@@ -2663,7 +2663,7 @@ const kStrings = {
     'settings.effectDesc': 'Выбери эффект после погружения камня',
     'settings.aboutTitle': '🌿 О Soyogi',
     'settings.aboutSub': 'Soyogi – консультации по уходу и поддержке',
-    'settings.website': '🌐 Сайт Soyogi (только на японском)',
+    'settings.website': '🌐 Сайт Soyogi',
     'settings.effect': 'Эффект',
     'settings.effectPurify': 'Очищение',
     'settings.effectBurst': 'Взрыв',
@@ -2683,7 +2683,7 @@ const kStrings = {
     'app.title': '黑色石头',
     'stone.drawHint': '在石头上写写画画，点「扔出去」按钮扔出去',
     'stone.throw': '扔出去',
-    'stone.consult': '🌿 可以咨询照护与支援 → Soyogi 主页（仅日语）',
+    'stone.consult': '🌿 可以咨询照护与支援 → Soyogi 主页',
     'stone.settings': '设置',
     'stone.firstHint': '碰碰看',
     'stone.flickHint': '也可以向上一划扔出去',
@@ -2696,7 +2696,7 @@ const kStrings = {
     'settings.effectDesc': '选择石头沉下去之后的净化效果',
     'settings.aboutTitle': '🌿 关于 Soyogi',
     'settings.aboutSub': '照护与支援咨询处 Soyogi',
-    'settings.website': '🌐 Soyogi 主页（仅日语）',
+    'settings.website': '🌐 Soyogi 主页',
     'settings.effect': '净化效果',
     'settings.effectPurify': '净化',
     'settings.effectBurst': '爆炸',
@@ -2767,6 +2767,7 @@ function updateLocalization() {
   document.getElementById('lbl-soyogi-about').textContent = tr('settings.aboutTitle');
   document.getElementById('lbl-soyogi-desc').textContent = tr('settings.aboutSub');
   document.getElementById('btn-soyogi-url').textContent = tr('settings.website');
+  document.getElementById('btn-soyogi-url').href = homepageUrl();
 
   document.getElementById('first-hint').textContent = tr(flickHintMode ? 'stone.flickHint' : 'stone.firstHint');
   document.getElementById('drawing-hint').textContent = tr('stone.drawHint');
@@ -2895,16 +2896,20 @@ document.getElementById('settings-close').addEventListener('click', () => {
 });
 
 // External consult link click
-// btn-soyogi-url は <a target="_blank"> に変更したのでJSハンドラ不要
+// btn-soyogi-url は <a target="_blank"> に変更したのでJSハンドラ不要(href は言語の切りかえのときに入れる)
+// ホームページは画面と同じ言語のページを開く(2026-12-23・HPは70言語)
+function homepageUrl() {
+  return 'https://soudansoyogi.com/' + (lang === 'ja' ? '' : (lang === 'zh' ? 'zh-cn' : lang) + '/');
+}
 // 行き先はそよぎHPのトップ（シェルターの入口へ直接は飛ばさない）
 document.getElementById('support-banner').addEventListener('click', () => {
-  window.open('https://soudansoyogi.com/', '_blank', 'noopener');
+  window.open(homepageUrl(), '_blank', 'noopener');
 });
 // キーボード・スイッチ操作でも開けるように（Enter / Space）
 document.getElementById('support-banner').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
-    window.open('https://soudansoyogi.com/', '_blank', 'noopener');
+    window.open(homepageUrl(), '_blank', 'noopener');
   }
 });
 

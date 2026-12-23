@@ -434,6 +434,7 @@ input:checked + .slider:before {
 }
 
 .hotline-num {
+  direction: ltr; unicode-bidi: isolate; /* アラビア語でも番号の並びを変えない(116 123 が 123 116 に見えていた・2026-12-23) */
   font-weight: bold;
   color: #f5f5f5;
   text-align: right;
