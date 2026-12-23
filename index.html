@@ -41,6 +41,9 @@
     <!-- Game Canvas -->
     <canvas id="game-canvas"></canvas>
 
+    <!-- キーボード・読み上げ用の岩のボタン（見えない。指やマウスは通り抜ける） -->
+    <button type="button" id="stone-btn" aria-label="なげる"></button>
+
     <!-- Settings floating trigger button -->
     <button id="settings-trigger" aria-label="設定">
       <svg class="settings-icon-svg" viewBox="0 0 24 24">
@@ -52,7 +55,7 @@
     <div id="drawing-hint">岩になぞって書いて　「なげる」ボタンで投げる</div>
     <div id="first-hint">さわってみて</div>
     <!-- 落書きモードの「なげる」ボタン（投擲の唯一の手段・待機中＋ストローク1本以上で表示） -->
-    <button id="throw-btn" class="throw-btn" aria-label="Throw">なげる</button>
+    <button id="throw-btn" class="throw-btn">なげる</button>
     <div id="support-banner" role="link" tabindex="0">🌿 福祉の相談ができます → そよぎHP</div>
 
     <!-- Settings Overlay View -->

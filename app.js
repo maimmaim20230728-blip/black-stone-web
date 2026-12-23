@@ -2082,6 +2082,17 @@ function resizeCanvas() {
   ctx.resetTransform();
   ctx.scale(dpr, dpr);
   paint(ctx);
+  placeStoneButton();
+}
+
+// 岩のキーボード用ボタンを、待っている岩の位置に重ねる
+function placeStoneButton() {
+  const b = document.getElementById('stone-btn');
+  const r = screenW * 0.22;
+  b.style.left = (getSpringX() - r) + 'px';
+  b.style.top = (getStoneBaseY() - r) + 'px';
+  b.style.width = (r * 2) + 'px';
+  b.style.height = (r * 2) + 'px';
 }
 
 window.addEventListener('resize', resizeCanvas);
@@ -2774,6 +2785,7 @@ function updateLocalization() {
   document.getElementById('support-banner').textContent = tr('stone.consult');
   updateBannerLift(); // リンクが2行になったら歯車・なげるを上へ
   document.getElementById('throw-btn').textContent = tr('stone.throw');
+  document.getElementById('stone-btn').setAttribute('aria-label', tr('stone.throw'));
   // 歯車の読み上げ名（言語に合わせる）
   document.getElementById('settings-trigger').setAttribute('aria-label', tr('stone.settings'));
 
@@ -2843,7 +2855,13 @@ function updateSettingsUI() {
 // 岩の状態（phase）はtick内で変わるため、更新はtickから毎フレーム呼ぶ。
 const throwBtnEl = document.getElementById('throw-btn');
 const drawingHintEl = document.getElementById('drawing-hint');
+const stoneBtnEl = document.getElementById('stone-btn');
 function syncDrawingOverlays() {
+  // 岩のキーボード用ボタン：落書きモードでは出さない。投げられない間は「使えない」と伝える（焦点は残す）
+  const stoneDisplay = drawingMode ? 'none' : 'block';
+  if (stoneBtnEl.style.display !== stoneDisplay) stoneBtnEl.style.display = stoneDisplay;
+  const stoneOff = String(phase !== 'waiting');
+  if (stoneBtnEl.getAttribute('aria-disabled') !== stoneOff) stoneBtnEl.setAttribute('aria-disabled', stoneOff);
   // ヒント：落書きモード＋待機中＋ストローク0本
   const showHint = drawingMode && phase === 'waiting' && strokes.length === 0 && currentStroke.length === 0;
   drawingHintEl.style.display = showHint ? 'block' : 'none';
@@ -2860,6 +2878,11 @@ document.getElementById('chk-sound').addEventListener('change', (e) => {
   saveSetting(STORAGE_KEYS.sound, soundEnabled);
   unlockAudio();
   updateSettingsUI();
+  // オンにした直後は、いまの大きさで小さく1回鳴らす（音源の用意がまだなら先に作る）
+  if (soundEnabled && audioCtx) {
+    if (!audioBuffers.chapon) audioBuffers.chapon = scaleAndCreateAudioBuffer(buildDobonWav(), 44100);
+    playChapon();
+  }
 });
 
 document.getElementById('btn-vol-0').addEventListener('click', () => { soundVolume = 0; saveSetting(STORAGE_KEYS.volume, soundVolume); updateSettingsUI(); });
@@ -3001,6 +3024,19 @@ document.getElementById('btn-shelter-no').addEventListener('click', () => {
 
 // 落書きモードの「なげる」ボタン（投擲の唯一の手段）
 document.getElementById('throw-btn').addEventListener('click', throwDrawing);
+
+// キーボード・スイッチ操作・読み上げで岩を投げる（指やマウスはそのまま下の画面に届く）
+stoneBtnEl.addEventListener('click', () => {
+  if (drawingMode || phase !== 'waiting') return;
+  if (settingsOverlay.classList.contains('active') || document.getElementById('shelter-overlay').classList.contains('active')) return;
+  unlockAudio();
+  vibrateTap();
+  startSliding();
+});
+// キーを押しっぱなしにしたときは、1回だけ投げる
+stoneBtnEl.addEventListener('keydown', (e) => {
+  if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+});
 
 // --- Startup Initialization ---
 updateLocalization();

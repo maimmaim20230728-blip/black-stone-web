@@ -329,6 +329,23 @@ input:checked + .slider:before {
   background: rgba(255, 255, 255, 0.16);
 }
 
+/* キーボード・読み上げ用の岩のボタン。ふだんは見えず、キーで移ったときだけ輪が出る */
+#stone-btn {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#stone-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
+}
+#stone-btn[aria-disabled="true"]:focus {
+  outline-color: rgba(255, 255, 255, 0.2);
+}
+
 /* Try touching hint text */
 #first-hint {
   position: absolute;

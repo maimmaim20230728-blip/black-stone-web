@@ -44,8 +44,10 @@ function makeEl(tag) {
       contains(c) { return this._s.has(c); },
     },
     appendChild(c) { this.children.push(c); return c; },
-    setAttribute() {}, getAttribute() { return null; },
-    addEventListener() {}, removeEventListener() {},
+    _attr: {}, _on: {},
+    setAttribute(k, v) { this._attr[k] = String(v); }, getAttribute(k) { return k in this._attr ? this._attr[k] : null; },
+    addEventListener(t, f) { (this._on[t] = this._on[t] || []).push(f); }, removeEventListener() {},
+    fire(t, e) { (this._on[t] || []).forEach((f) => f(e || { target: this, preventDefault() {} })); },
     getContext() { return makeCtx(); },
     getBoundingClientRect() { return { top: 0, left: 0, width: 400, height: 700, bottom: 700, right: 400 }; },
     focus() {}, click() {}, remove() {},
@@ -117,3 +119,47 @@ try {
   console.log(e.stack.split('\n').slice(0, 6).join('\n'));
   process.exit(1);
 }
+
+// --- キーボード用の岩のボタンと、音をオンにしたときの1回の音 ---
+let ng = 0;
+const check = (name, ok) => { if (!ok) { ng++; console.log('NG: ' + name); } };
+const get = (code) => vm.runInContext(code, sandbox);
+const stone = byId('stone-btn');
+check('岩のボタンの読み上げ名', stone.getAttribute('aria-label') === 'なげる');
+check('投げる前は待機中', get('phase') === 'waiting');
+stone.fire('click');
+check('ボタンで投げられる', get('phase') === 'sliding' && get('throwTimes.length') === 1);
+stone.fire('click');
+check('投げている間の2回目は数えない', get('throwTimes.length') === 1);
+get("startForming(); phase = 'waiting'");
+get('settingsOverlay').classList.add('active');
+stone.fire('click');
+check('設定を開いている間は投げない', get('phase') === 'waiting');
+get('settingsOverlay').classList.remove('active');
+let prevented = false;
+stone.fire('keydown', { key: 'Enter', repeat: true, preventDefault() { prevented = true; } });
+check('押しっぱなしは受けない', prevented);
+get('drawingMode = true');
+stone.fire('click');
+check('落書きモードでは投げない', get('phase') === 'waiting');
+get('drawingMode = false');
+// 音をオン
+get('var played = 0; playChapon = function () { played++; }');
+const snd = byId('chk-sound');
+snd.fire('change', { target: { checked: true } });
+check('オンにしたら1回鳴らす', get('played') === 1);
+snd.fire('change', { target: { checked: false } });
+check('オフにしたときは鳴らさない', get('played') === 1);
+for (const l of get('kLangs.map((x) => x.code)')) {
+  get("lang = '" + l + "'; updateLocalization()");
+  check(l + ': 岩のボタンの読み上げ名', !!stone.getAttribute('aria-label') && stone.getAttribute('aria-label') === get("tr('stone.throw')"));
+}
+// 落書きモードの「なげる」は、画面の言葉がそのまま読み上げ名になる（aria-label で英語に固定しない）
+const indexHtml = fs.readFileSync(require('path').join(__dirname, 'index.html'), 'utf8');
+check('落書きの「なげる」に固定の読み上げ名が無い', !/<button id="throw-btn"[^>]*aria-label/.test(indexHtml));
+for (const l of get('kLangs.map((x) => x.code)')) {
+  get("lang = '" + l + "'; updateLocalization()");
+  check(l + ': 落書きの「なげる」の文字', byId('throw-btn').textContent === get("tr('stone.throw')"));
+}
+if (ng) process.exit(1);
+console.log('SMOKE OK: 岩のボタン・音のオン');
